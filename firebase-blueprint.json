@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "WorkspaceMeta": {
+      "title": "WorkspaceMeta",
+      "description": "Root workspace ownership document for a shop owner.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerEmail", "createdAt", "updatedAt"]
+    },
+    "ShopSettingsDoc": {
+      "title": "ShopSettingsDoc",
+      "description": "Shop billing settings, owner profiles, and staff permissions.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "shopLogo": { "type": "string", "maxLength": 150000 },
+        "address": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "gstin": { "type": "string", "maxLength": 30 },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "currencySymbol": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "defaultGstRate": { "type": "number" },
+        "minStockThreshold": { "type": "number" },
+        "thresholdMode": { "type": "string", "enum": ["global", "per-product"] },
+        "activeProfileId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shopProfiles": { "type": "array" },
+        "staffPermissions": { "type": "object" },
+        "invoiceTerms": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "shopName",
+        "currencySymbol",
+        "defaultGstRate",
+        "minStockThreshold",
+        "thresholdMode",
+        "activeProfileId",
+        "shopProfiles",
+        "updatedAt"
+      ]
+    },
+    "ProductDoc": {
+      "title": "ProductDoc",
+      "description": "Inventory product with cost price, selling price, and stock quantity.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sku": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "id",
+        "name",
+        "category",
+        "sku",
+        "purchasePrice",
+        "sellingPrice",
+        "stock",
+        "lowStockThreshold",
+        "updatedAt"
+      ]
+    },
+    "PurchaseDoc": {
+      "title": "PurchaseDoc",
+      "description": "Stock replenishment purchase log.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "sku": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "id",
+        "productId",
+        "productName",
+        "sku",
+        "quantity",
+        "unitCost",
+        "totalCost",
+        "date",
+        "createdAt"
+      ]
+    },
+    "SaleInvoiceDoc": {
+      "title": "SaleInvoiceDoc",
+      "description": "Customer sales invoice with payment mode, credit balance, and return status.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "paymentMode": { "type": "string", "enum": ["Cash", "UPI", "Card", "Udhar"] },
+        "amountPaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "returned"] },
+        "grandTotal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "id",
+        "invoiceNumber",
+        "date",
+        "paymentMode",
+        "amountPaid",
+        "balanceDue",
+        "status",
+        "grandTotal",
+        "createdAt"
+      ]
+    },
+    "ExpenseDoc": {
+      "title": "ExpenseDoc",
+      "description": "Daily shop operating expense record.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "id", "date", "category", "description", "amount", "createdAt"]
+    },
+    "CustomerLedgerDoc": {
+      "title": "CustomerLedgerDoc",
+      "description": "Credit (Udhar Khata) customer ledger and payment history.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "totalBilled": { "type": "number" },
+        "totalPaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "id", "name", "totalBilled", "totalPaid", "balanceDue", "updatedAt"]
+    },
+    "StaffAccountDoc": {
+      "title": "StaffAccountDoc",
+      "description": "Owner-managed staff cashier account.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "pinCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "id", "username", "pinCode", "displayName", "active", "updatedAt"]
+    },
+    "DeveloperControlPolicyDoc": {
+      "title": "DeveloperControlPolicyDoc",
+      "description": "Global Web App Developer access control policy for blocking Owner/Staff app, modules, or product categories.",
+      "type": "object",
+      "properties": {
+        "blockOwnerApp": { "type": "boolean" },
+        "blockStaffApp": { "type": "boolean" },
+        "blockReason": { "type": "string", "maxLength": 500 },
+        "blockedOwnerTabs": { "type": "array" },
+        "blockedStaffTabs": { "type": "array" },
+        "blockedOwnerCategories": { "type": "array" },
+        "blockedStaffCategories": { "type": "array" },
+        "updatedBy": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "blockOwnerApp",
+        "blockStaffApp",
+        "blockReason",
+        "blockedOwnerTabs",
+        "blockedStaffTabs",
+        "blockedOwnerCategories",
+        "blockedStaffCategories",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/developerControls/{policyId}": {
+      "schema": { "$ref": "#/entities/DeveloperControlPolicyDoc" },
+      "description": "Global developer kill-switch, module lock, and product category blocking rules."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMeta" },
+      "description": "Root workspace metadata owned by an authenticated shop owner."
+    },
+    "/workspaces/{workspaceId}/config/{configId}": {
+      "schema": { "$ref": "#/entities/ShopSettingsDoc" },
+      "description": "Shop settings, profiles, and staff permission configuration."
+    },
+    "/workspaces/{workspaceId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductDoc" },
+      "description": "Inventory catalog items."
+    },
+    "/workspaces/{workspaceId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseDoc" },
+      "description": "Stock replenishment purchase entries."
+    },
+    "/workspaces/{workspaceId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleInvoiceDoc" },
+      "description": "Customer sales invoices."
+    },
+    "/workspaces/{workspaceId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseDoc" },
+      "description": "Daily shop expenses."
+    },
+    "/workspaces/{workspaceId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerLedgerDoc" },
+      "description": "Customer credit (Udhar Khata) accounts."
+    },
+    "/workspaces/{workspaceId}/staffAccounts/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffAccountDoc" },
+      "description": "Staff cashier accounts configured by the owner."
+    }
+  }
+}

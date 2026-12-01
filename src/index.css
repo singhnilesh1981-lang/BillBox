@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================================
+   Multi-Theme Palette & Surface Overrides
+   ===================================================================== */
+
+/* Royal Indigo */
+:root[data-theme="royal-indigo"] {
+  --color-teal-50: #eef2ff;
+  --color-teal-100: #e0e7ff;
+  --color-teal-200: #c7d2fe;
+  --color-teal-300: #a5b4fc;
+  --color-teal-400: #818cf8;
+  --color-teal-500: #6366f1;
+  --color-teal-600: #4f46e5;
+  --color-teal-700: #4338ca;
+  --color-teal-800: #3730a3;
+  --color-teal-900: #312e81;
+}
+:root[data-theme="royal-indigo"] aside.bg-slate-900,
+:root[data-theme="royal-indigo"] header.bg-slate-900 {
+  background-color: #1e1b4b;
+}
+
+/* Emerald Bazaar */
+:root[data-theme="emerald-bazaar"] {
+  --color-teal-50: #ecfdf5;
+  --color-teal-100: #d1fae5;
+  --color-teal-200: #a7f3d0;
+  --color-teal-300: #6ee7b7;
+  --color-teal-400: #34d399;
+  --color-teal-500: #10b981;
+  --color-teal-600: #059669;
+  --color-teal-700: #047857;
+  --color-teal-800: #065f46;
+  --color-teal-900: #064e3b;
+}
+:root[data-theme="emerald-bazaar"] aside.bg-slate-900,
+:root[data-theme="emerald-bazaar"] header.bg-slate-900 {
+  background-color: #064e3b;
+}
+
+/* Saffron Heritage */
+:root[data-theme="saffron-retail"] {
+  --color-teal-50: #fff7ed;
+  --color-teal-100: #ffedd5;
+  --color-teal-200: #fed7aa;
+  --color-teal-300: #fdba74;
+  --color-teal-400: #fb923c;
+  --color-teal-500: #f97316;
+  --color-teal-600: #ea580c;
+  --color-teal-700: #c2410c;
+  --color-teal-800: #9a3412;
+  --color-teal-900: #7c2d12;
+}
+:root[data-theme="saffron-retail"] aside.bg-slate-900,
+:root[data-theme="saffron-retail"] header.bg-slate-900 {
+  background-color: #292524;
+}
+
+/* Crimson Ruby */
+:root[data-theme="crimson-rose"] {
+  --color-teal-50: #fff1f2;
+  --color-teal-100: #ffe4e6;
+  --color-teal-200: #fecdd3;
+  --color-teal-300: #fda4af;
+  --color-teal-400: #fb7185;
+  --color-teal-500: #f43f5e;
+  --color-teal-600: #e11d48;
+  --color-teal-700: #be123c;
+  --color-teal-800: #9f1239;
+  --color-teal-900: #881337;
+}
+:root[data-theme="crimson-rose"] aside.bg-slate-900,
+:root[data-theme="crimson-rose"] header.bg-slate-900 {
+  background-color: #1f1218;
+}
+
+/* Ocean Cobalt */
+:root[data-theme="ocean-cobalt"] {
+  --color-teal-50: #eff6ff;
+  --color-teal-100: #dbeafe;
+  --color-teal-200: #bfdbfe;
+  --color-teal-300: #93c5fd;
+  --color-teal-400: #60a5fa;
+  --color-teal-500: #3b82f6;
+  --color-teal-600: #2563eb;
+  --color-teal-700: #1d4ed8;
+  --color-teal-800: #1e40af;
+  --color-teal-900: #1e3a8a;
+}
+
+/* Obsidian & Gold Dark Accent */
+:root[data-theme="obsidian-gold"] {
+  --color-teal-50: #2b2111;
+  --color-teal-100: #3d2e14;
+  --color-teal-200: #78350f;
+  --color-teal-300: #fcd34d;
+  --color-teal-400: #fbbf24;
+  --color-teal-500: #f59e0b;
+  --color-teal-600: #d97706;
+  --color-teal-700: #b45309;
+  --color-teal-800: #fde68a;
+  --color-teal-900: #fef3c7;
+}
+
+/* Midnight Dark Accent */
+:root[data-theme="midnight-dark"] {
+  --color-teal-50: #102a2e;
+  --color-teal-100: #133b40;
+  --color-teal-200: #115e59;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #99f6e4;
+  --color-teal-900: #ccfbf1;
+}
+
+/* Shared Dark Mode Surface Overrides (Midnight Dark & Obsidian Gold) */
+:root[data-theme-mode="dark"] body {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+:root[data-theme="obsidian-gold"] body {
+  background-color: #141417;
+}
+
+:root[data-theme-mode="dark"] .bg-slate-50,
+:root[data-theme-mode="dark"] .bg-slate-50\/70,
+:root[data-theme-mode="dark"] .bg-slate-50\/80 {
+  background-color: #0f172a;
+}
+
+:root[data-theme="obsidian-gold"] .bg-slate-50,
+:root[data-theme="obsidian-gold"] .bg-slate-50\/70,
+:root[data-theme="obsidian-gold"] .bg-slate-50\/80 {
+  background-color: #18181b;
+}
+
+:root[data-theme-mode="dark"] .bg-white {
+  background-color: #111827;
+}
+
+:root[data-theme="obsidian-gold"] .bg-white {
+  background-color: #1f1f23;
+}
+
+:root[data-theme-mode="dark"] .bg-slate-100,
+:root[data-theme-mode="dark"] .bg-slate-200\/70 {
+  background-color: #1e293b;
+}
+
+:root[data-theme-mode="dark"] .text-slate-900 {
+  color: #f8fafc;
+}
+
+:root[data-theme-mode="dark"] .text-slate-800 {
+  color: #e2e8f0;
+}
+
+:root[data-theme-mode="dark"] .text-slate-700 {
+  color: #cbd5e1;
+}
+
+:root[data-theme-mode="dark"] .text-slate-600 {
+  color: #94a3b8;
+}
+
+:root[data-theme-mode="dark"] .text-slate-500 {
+  color: #94a3b8;
+}
+
+:root[data-theme-mode="dark"] .border-slate-200,
+:root[data-theme-mode="dark"] .border-slate-300,
+:root[data-theme-mode="dark"] .border-slate-100 {
+  border-color: #334155;
+}
+
+:root[data-theme="obsidian-gold"] .border-slate-200,
+:root[data-theme="obsidian-gold"] .border-slate-300,
+:root[data-theme="obsidian-gold"] .border-slate-100 {
+  border-color: #3f3f46;
+}
+
+:root[data-theme-mode="dark"] .divide-slate-100 > :not(:last-child),
+:root[data-theme-mode="dark"] .divide-slate-200 > :not(:last-child) {
+  border-color: #1e293b;
+}
+
+:root[data-theme-mode="dark"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme-mode="dark"] select,
+:root[data-theme-mode="dark"] textarea {
+  background-color: #0b1220;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+:root[data-theme="obsidian-gold"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="obsidian-gold"] select,
+:root[data-theme="obsidian-gold"] textarea {
+  background-color: #18181b;
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+
+:root[data-theme-mode="dark"] .hover\:bg-slate-50:hover,
+:root[data-theme-mode="dark"] .hover\:bg-slate-50\/80:hover,
+:root[data-theme-mode="dark"] .hover\:bg-slate-100:hover {
+  background-color: #1e293b;
+}
+
+:root[data-theme-mode="dark"] .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+:root[data-theme-mode="dark"] .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+:root[data-theme-mode="dark"] .bg-red-50,
+:root[data-theme-mode="dark"] .bg-red-50\/35,
+:root[data-theme-mode="dark"] .bg-red-50\/50 {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+:root[data-theme-mode="dark"] .text-emerald-700,
+:root[data-theme-mode="dark"] .text-emerald-800 {
+  color: #6ee7b7;
+}
+:root[data-theme-mode="dark"] .text-amber-700,
+:root[data-theme-mode="dark"] .text-amber-800,
+:root[data-theme-mode="dark"] .text-amber-900 {
+  color: #fcd34d;
+}
+:root[data-theme-mode="dark"] .text-red-600,
+:root[data-theme-mode="dark"] .text-red-700 {
+  color: #fca5a5;
+}
+:root[data-theme-mode="dark"] .text-teal-700 {
+  color: var(--color-teal-300);
+}
+:root[data-theme-mode="dark"] aside.bg-slate-900,
+:root[data-theme-mode="dark"] header.bg-slate-900 {
+  background-color: #090d16;
+  border-color: #1e293b;
+}
+:root[data-theme="obsidian-gold"] aside.bg-slate-900,
+:root[data-theme="obsidian-gold"] header.bg-slate-900 {
+  background-color: #111113;
+  border-color: #27272a;
+}
+
+/* Keep printable invoices & barcode labels crisp white paper even in Dark Mode */
+:root[data-theme-mode="dark"] #printable-invoice,
+:root[data-theme-mode="dark"] #printable-barcode-sheet {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+:root[data-theme-mode="dark"] #printable-invoice *,
+:root[data-theme-mode="dark"] #printable-barcode-sheet * {
+  border-color: #cbd5e1;
+}
+:root[data-theme-mode="dark"] #printable-invoice .bg-white,
+:root[data-theme-mode="dark"] #printable-invoice .bg-slate-50,
+:root[data-theme-mode="dark"] #printable-barcode-sheet .bg-white {
+  background-color: #ffffff;
+}
+:root[data-theme-mode="dark"] #printable-invoice .text-slate-900,
+:root[data-theme-mode="dark"] #printable-invoice .text-slate-800,
+:root[data-theme-mode="dark"] #printable-invoice .text-slate-700,
+:root[data-theme-mode="dark"] #printable-barcode-sheet .text-slate-900 {
+  color: #0f172a;
+}
+:root[data-theme-mode="dark"] #printable-invoice .text-slate-600,
+:root[data-theme-mode="dark"] #printable-invoice .text-slate-500,
+:root[data-theme-mode="dark"] #printable-barcode-sheet .text-slate-600 {
+  color: #475569;
+}
+
+/* High Contrast Accessibility Theme */
+:root[data-theme="high-contrast"] {
+  --color-teal-50: #f5f5f5;
+  --color-teal-100: #e5e5e5;
+  --color-teal-200: #000000;
+  --color-teal-300: #000000;
+  --color-teal-400: #000000;
+  --color-teal-500: #000000;
+  --color-teal-600: #000000;
+  --color-teal-700: #000000;
+  --color-teal-800: #171717;
+  --color-teal-900: #000000;
+}
+:root[data-theme="high-contrast"] body {
+  background-color: #ffffff;
+  color: #000000;
+}
+:root[data-theme="high-contrast"] .border-slate-200,
+:root[data-theme="high-contrast"] .border-slate-300,
+:root[data-theme="high-contrast"] .border-slate-100 {
+  border-color: #000000;
+}
+:root[data-theme="high-contrast"] aside.bg-slate-900,
+:root[data-theme="high-contrast"] header.bg-slate-900 {
+  background-color: #000000;
+}
+:root[data-theme="high-contrast"] .text-slate-500,
+:root[data-theme="high-contrast"] .text-slate-600 {
+  color: #1f2937;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable-invoice,
+  #printable-invoice *,
+  #printable-barcode-sheet,
+  #printable-barcode-sheet * {
+    visibility: visible !important;
+  }
+
+  #printable-invoice,
+  #printable-barcode-sheet {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #printable-barcode-sheet.print-thermal-label {
+    width: 58mm !important;
+    max-width: 58mm !important;
+    padding: 2mm !important;
+  }
+
+  #printable-invoice.print-thermal-80 {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    padding: 4mm !important;
+    font-size: 11px !important;
+  }
+
+  #printable-invoice.print-thermal-58 {
+    width: 58mm !important;
+    max-width: 58mm !important;
+    padding: 3mm !important;
+    font-size: 10px !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
